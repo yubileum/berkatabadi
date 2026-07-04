@@ -11,10 +11,10 @@ export interface BrandConfig {
 const BRAND_CONFIG_KEY = 'dice_brand_config';
 
 const DEFAULT_BRAND: BrandConfig = {
-    name: 'Dice',
-    tagline: 'Boardgame & Kitchen',
-    primaryColor: '#006B3F',
-    logoUrl: '/dice-logo.png' // Using the provided PNG file
+    name: 'Berkat Abadi',
+    tagline: 'Toko Galon Masa Kini',
+    primaryColor: '#1565C0',
+    logoUrl: '/berkatabadi-logo.png'
 };
 
 // Get current brand configuration
@@ -23,11 +23,12 @@ export const getBrandConfig = (): BrandConfig => {
         const stored = localStorage.getItem(BRAND_CONFIG_KEY);
         if (stored) {
             const config = JSON.parse(stored);
-            // Force update to the new local PNG logo if the old path or data URI is present
-            if ((config.logoUrl && !config.logoUrl.startsWith('/dice-logo.png')) || config.tagline !== 'Boardgame & Kitchen') {
-                config.logoUrl = '/dice-logo.png';
-                config.tagline = 'Boardgame & Kitchen';
-                config.primaryColor = '#006B3F';
+            // Force update to the new Berkat Abadi branding
+            if (config.logoUrl !== '/berkatabadi-logo.png' || config.primaryColor !== '#1565C0') {
+                config.logoUrl = '/berkatabadi-logo.png';
+                config.tagline = 'Toko Galon Masa Kini';
+                config.name = 'Berkat Abadi';
+                config.primaryColor = '#1565C0';
                 localStorage.setItem(BRAND_CONFIG_KEY, JSON.stringify(config));
             }
             return config;

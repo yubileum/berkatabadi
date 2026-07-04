@@ -9,18 +9,18 @@ import { applyWATemplate } from './WATemplateConfig';
 
 // ─── Brand Colors ─────────────────────────────────────────────────────────────
 const C = {
-  green:    '#006B3F',
-  greenMid: '#008f55',
-  greenLt:  '#00c471',
-  greenDim: '#003d24',
+  green:    '#1565C0',
+  greenMid: '#1976D2',
+  greenLt:  '#42A5F5',
+  greenDim: '#0D47A1',
   amber:    '#f59e0b',
   amberLt:  '#fcd34d',
   red:      '#ef4444',
   redLt:    '#fca5a5',
-  grid:     '#1a2e23',
-  gridLt:   '#243b2e',
-  text:     '#a3c4b0',
-  textDim:  '#4d7260',
+  grid:     '#0f1d2e',
+  gridLt:   '#1a2d44',
+  text:     '#90caf9',
+  textDim:  '#4a7399',
 };
 
 // ─── Types ─────────────────────────────────────────────────────────────────────
@@ -96,7 +96,7 @@ const ComboChart: React.FC<{
           <stop offset="100%" stopColor={C.greenDim} stopOpacity="1" />
         </linearGradient>
         <linearGradient id="barS" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#4ade80" />
+          <stop offset="0%" stopColor="#64B5F6" />
           <stop offset="100%" stopColor={C.green} />
         </linearGradient>
         <linearGradient id="areaUp" x1="0" y1="0" x2="0" y2="1">
@@ -146,7 +146,7 @@ const ComboChart: React.FC<{
           <g key={i} onClick={() => onSelectWeek(isSel ? null : i)} style={{ cursor: 'pointer' }}>
             {/* Hover column highlight */}
             <rect x={x} y={cT} width={barW} height={cH} rx="2"
-              fill={isSel ? 'rgba(0,107,63,0.15)' : 'transparent'} />
+              fill={isSel ? 'rgba(21,101,192,0.15)' : 'transparent'} />
             {/* Bar */}
             <rect x={x} y={bY} width={barW} height={bH} rx="3"
               fill={isSel ? 'url(#barS)' : 'url(#barN)'}
@@ -159,13 +159,13 @@ const ComboChart: React.FC<{
             {/* Count label */}
             {week.count > 0 && (
               <text x={x + barW / 2} y={bY - 8} textAnchor="middle"
-                fill={isSel ? '#4ade80' : C.text} fontSize="14" fontWeight="800">
+                fill={isSel ? '#64B5F6' : C.text} fontSize="14" fontWeight="800">
                 {week.count}
               </text>
             )}
             {/* X label */}
             <text x={x + barW / 2} y={H - 8} textAnchor="middle"
-              fill={isSel ? '#4ade80' : C.textDim}
+              fill={isSel ? '#64B5F6' : C.textDim}
               fontSize="13" fontWeight={isSel ? '800' : '600'}>
               {week.label}
             </text>
@@ -201,10 +201,10 @@ const ComboChart: React.FC<{
             <circle cx={cx} cy={cy} r={14} fill="transparent" />
             {isSel && (
               <circle cx={cx} cy={cy} r={9}
-                fill={isPos ? C.greenLt : C.red} fillOpacity="0.2" />
+                fill={isPos ? C.greenLt : C.red} fillOpacity="0.25" />
             )}
             <circle cx={cx} cy={cy} r={isSel ? 5.5 : 4}
-              fill="#0d1a12" stroke={isPos ? C.greenLt : C.red}
+              fill="#0a1525" stroke={isPos ? C.greenLt : C.red}
               strokeWidth={isSel ? 2.5 : 1.5} />
             {/* % label */}
             <text x={cx} y={labelY} textAnchor="middle"
@@ -257,7 +257,7 @@ const MonthlyBarChart: React.FC<{
           <stop offset="100%" stopColor={C.greenDim} stopOpacity="1" />
         </linearGradient>
         <linearGradient id="mBarCur" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#4ade80" />
+          <stop offset="0%" stopColor="#64B5F6" />
           <stop offset="100%" stopColor={C.green} />
         </linearGradient>
       </defs>
@@ -289,7 +289,7 @@ const MonthlyBarChart: React.FC<{
             style={{ cursor: 'pointer' }}>
             {/* Column hover bg */}
             <rect x={x} y={cT} width={barW} height={cH}
-              fill={isSel ? 'rgba(0,196,113,0.1)' : 'transparent'} />
+              fill={isSel ? 'rgba(21,101,192,0.12)' : 'transparent'} />
             {/* Bar */}
             <rect x={x} y={bY} width={barW} height={bH} rx="3"
               fill={isSel ? 'url(#mBarCur)' : isCur ? 'url(#mBarCur)' : 'url(#mBarN)'}
@@ -300,21 +300,21 @@ const MonthlyBarChart: React.FC<{
             )}
             {b.count > 0 && (
               <text x={barCX(i)} y={bY - 7} textAnchor="middle"
-                fill={isSel ? '#4ade80' : isCur ? '#4ade80' : C.text}
+                fill={isSel ? '#64B5F6' : isCur ? '#64B5F6' : C.text}
                 fontSize="13" fontWeight="800">
                 {b.count}
               </text>
             )}
             {/* X label */}
             <text x={barCX(i)} y={H - 6} textAnchor="middle"
-              fill={isSel ? '#4ade80' : isCur ? '#4ade80' : C.textDim}
+              fill={isSel ? '#64B5F6' : isCur ? '#64B5F6' : C.textDim}
               fontSize="12" fontWeight={isSel || isCur ? '800' : '600'}>
               {b.label}
             </text>
             {/* Selection indicator */}
             {isSel && (
               <text x={barCX(i)} y={H - 6 + 14} textAnchor="middle"
-                fill="#4ade80" fontSize="11">▲</text>
+                fill="#64B5F6" fontSize="11">▲</text>
             )}
           </g>
         );
@@ -339,9 +339,10 @@ const DailyPanel: React.FC<{
       style={{ borderColor: C.gridLt }}>
       <div className="flex items-center justify-between mb-4">
         <div>
-          <p className="font-black text-sm" style={{ color: '#e5f0e8' }}>Daily Breakdown</p>
+          <p className="font-black text-sm" style={{ color: '#e1eaf5' }}>Daily Breakdown</p>
           <p className="text-xs font-bold mt-0.5" style={{ color: C.textDim }}>
             Week of {weekLabel} · <span style={{ color: C.greenLt }}>{total}</span> new member{total !== 1 ? 's' : ''}
+
           </p>
         </div>
         <button onClick={onClose}
@@ -442,7 +443,7 @@ const CumulativeChart: React.FC<{
         return (
           <g key={i}>
             <circle cx={cx} cy={cy} r="4.5"
-              fill={C.green} stroke="#0d1a12" strokeWidth="2.5" />
+              fill={C.green} stroke="#0a1525" strokeWidth="2.5" />
             {w.count > 0 && (
               <text x={cx} y={isNearTop ? cy + 18 : cy - 9} textAnchor="middle"
                 fill={C.text} fontSize="12" fontWeight="700">
@@ -532,7 +533,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onClose }) => {
     ? data.weeklyGrowth.slice(-4).reduce((s, w) => s + w.count, 0) : 0;
 
   const card = "rounded-2xl border p-5";
-  const cardStyle = { background: 'rgba(13,26,18,0.7)', borderColor: C.gridLt };
+  const cardStyle = { background: 'rgba(10,21,37,0.7)', borderColor: C.gridLt };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4"
@@ -541,14 +542,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onClose }) => {
       <div className="absolute inset-0 backdrop-blur-sm" onClick={onClose} />
 
       <div className="relative w-full h-full sm:h-auto sm:max-h-[95vh] sm:max-w-5xl lg:max-w-6xl flex flex-col sm:rounded-3xl overflow-hidden animate-in zoom-in-95"
-        style={{ background: '#0a1610', border: `1px solid ${C.gridLt}`, boxShadow: `0 0 60px rgba(0,107,63,0.25)` }}>
+        style={{ background: '#070d18', border: `1px solid ${C.gridLt}`, boxShadow: `0 0 60px rgba(21,101,192,0.25)` }}>
 
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-5 shrink-0"
           style={{ borderBottom: `1px solid ${C.grid}` }}>
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl flex items-center justify-center"
-              style={{ background: `linear-gradient(135deg, ${C.green}, ${C.greenDim})`, boxShadow: `0 0 20px rgba(0,107,63,0.5)` }}>
+              style={{ background: `linear-gradient(135deg, ${C.green}, ${C.greenDim})`, boxShadow: `0 0 20px rgba(21,101,192,0.5)` }}>
               <BarChart2 size={20} className="text-white" />
             </div>
             <div>
@@ -582,7 +583,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onClose }) => {
             <button key={t.id} onClick={() => setTab(t.id as any)}
               className="px-4 py-2 rounded-xl text-sm font-bold transition-all"
               style={tab === t.id
-                ? { background: C.green, color: '#fff', boxShadow: `0 4px 20px rgba(0,107,63,0.4)` }
+                ? { background: C.green, color: '#fff', boxShadow: `0 4px 20px rgba(21,101,192,0.4)` }
                 : { color: C.text }}>
               {t.label}
             </button>
@@ -596,7 +597,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onClose }) => {
           {loading && (
             <div className="flex flex-col items-center justify-center py-24 gap-4">
               <div className="w-12 h-12 rounded-full border-4 border-t-transparent animate-spin"
-                style={{ borderColor: `${C.green} transparent ${C.green} ${C.green}` }} />
+                style={{ borderColor: `${C.greenLt} transparent ${C.greenLt} ${C.greenLt}` }} />
               <p className="font-bold animate-pulse" style={{ color: C.text }}>Loading dashboard...</p>
             </div>
           )}
@@ -743,7 +744,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onClose }) => {
                                 </span>
                                 <div className="flex items-center gap-1.5">
                                   <Tag size={12} style={{ color: C.textDim }} />
-                                  <span className="text-sm font-black" style={{ color: isTop ? C.greenLt : '#e5f0e8' }}>
+                                  <span className="text-sm font-black" style={{ color: isTop ? C.greenLt : '#e1eaf5' }}>
                                     {item.code}
                                   </span>
                                 </div>
@@ -1184,7 +1185,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onClose }) => {
                                 </span>
                                 <div className="flex items-center gap-1.5">
                                   <Ticket size={12} style={{ color: C.textDim }} />
-                                  <span className="text-sm font-black" style={{ color: '#e5f0e8' }}>{item.name}</span>
+                                  <span className="text-sm font-black" style={{ color: '#e1eaf5' }}>{item.name}</span>
                                 </div>
                               </div>
                               <span className="text-sm font-black" style={{ color: '#a78bfa' }}>{item.total} total</span>
